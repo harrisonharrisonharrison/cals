@@ -13,16 +13,18 @@ Look: a late-2000s glossy console dashboard. Gel buttons, chrome bevels, shine s
 
 ## Layering rules (keep redesigns cheap)
 ```
-lib/        pure logic: schema (zod, DAILY_VALUES), parse, nutrition math (percentDV), Gemini prompt. No React, no styling.
+lib/        pure logic: schema (zod, DAILY_VALUES), parse, nutrition math (percentDV), hurt.ts
+            (calorie % → face damage state), Gemini prompt. No React, no styling.
 data/       storage: Repo interface + firestoreRepo / localRepo, DataProvider (auth + repo choice).
 hooks/      one hook per screen's data (useDay, useHistory, useQuickAdd, useLogItems, useGoals,
-            useBackup, useClipboardPaste, useAuthForm). Return plain data + actions. No JSX.
+            useTodayCalories, useBackup, useClipboardPaste, useAuthForm). Return plain data + actions. No JSX.
 styles/     tokens.css (all colors, gradients, gloss, radii, shadows, fonts) + motion.ts (springs, press, fadeUp).
             index.css holds the gloss kit: .panel (glossy card), .gel + .gel-accent/.gel-neutral/.gel-ink
             (gel buttons/pills), .well (recessed track/input), .title / .label-caps / .shine-text (type).
 components/ui/  dumb primitives (Ring, ProgressBar, BottomSheet, SwipeRow, Segmented, Button,
                 AnimatedNumber, Toast). Props in, JSX out, no data access.
-components/     feature components (DailySummary, MealList, LogSheet, ItemEditor, EntrySheet, TabBar…).
+components/     feature components (DailySummary, MicrosCard, MealList, LogSheet, ItemEditor, EntrySheet,
+                TabBar = dock with the raised face portrait, FaceHud = hurt-face effect).
 pages/          Today, History, Settings, Login. Compose hooks + components.
 ```
 - UI code never imports `firebase/*` or touches localStorage. It goes through hooks, which go through `Repo`.
@@ -37,3 +39,7 @@ pages/          Today, History, Settings, Login. Compose hooks + components.
 - Firestore: `users/{uid}/entries/{id}`, `users/{uid}/favorites/{id}`, `users/{uid}/settings/goals`. Rules are in `firestore.rules`.
 - Stored entry nutrients already have the portion `multiplier` applied. `entryToItem()` reverses it.
 - Firestore writes are deliberately not awaited, so they apply locally at once and sync when online.
+
+## Face HUD
+- `lib/hurt.ts` maps today's calories ÷ goal to `{ kind: hungry | fueled | stuffed, level 0–4, label }`. It works like a health bar: hurt when hungry, healthy at 90–110% of goal, hurt again when well over.
+- `FaceHud` layers effects over `/face-hud.png`. Overlays are clipped to the face with a CSS mask of the same image. Landmark coordinates (eyes and cheeks, in a 0–100 viewBox) are constants at the top of the file. Re-check them if `face.png` changes.

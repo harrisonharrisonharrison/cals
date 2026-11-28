@@ -65,7 +65,7 @@ function Shell() {
   )
 
   return (
-    <div className="mx-auto min-h-full max-w-lg px-4 pt-safe pb-[calc(env(safe-area-inset-bottom)+110px)]">
+    <div className="mx-auto min-h-full max-w-lg px-4 pt-safe pb-[calc(env(safe-area-inset-bottom)+150px)]">
       <AnimatePresence mode="wait" initial={false}>
         <motion.main key={tab} {...fadeUp} transition={spring.ui} className="pt-3">
           {tab === 'today' && <Today date={date} onDateChange={setDate} />}
