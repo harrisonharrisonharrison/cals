@@ -1,0 +1,87 @@
+import { motion } from 'motion/react'
+import { progress, type Totals } from '../lib/nutrition'
+import type { Goals } from '../lib/schema'
+import { spring } from '../styles/motion'
+import { EXTRAS, MACROS, NUTRIENT_UI } from './nutrients'
+import { AnimatedNumber } from './ui/AnimatedNumber'
+import { ProgressBar } from './ui/ProgressBar'
+import { Ring } from './ui/Ring'
+
+interface Props {
+  totals: Totals
+  goals: Goals
+}
+
+export function DailySummary({ totals, goals }: Props) {
+  const remaining = goals.calories - totals.calories
+  const over = remaining < 0
+
+  return (
+    <section className="rounded-card bg-surface p-5 shadow-card">
+      <div className="flex items-center gap-5">
+        <Ring value={progress(totals.calories, goals.calories, 2)} size={148} stroke={14} color={NUTRIENT_UI.calories.color}>
+          <div className="text-center">
+            <div className="text-[34px] leading-none font-bold tracking-tight">
+              <AnimatedNumber value={Math.abs(remaining)} />
+            </div>
+            <motion.div
+              key={over ? 'over' : 'left'}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`mt-1 text-xs font-medium ${over ? 'text-over' : 'text-ink-2'}`}
+            >
+              {over ? 'kcal over' : 'kcal left'}
+            </motion.div>
+          </div>
+        </Ring>
+
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          {MACROS.map((f) => (
+            <div key={f}>
+              <div className="mb-1 flex items-baseline justify-between text-sm">
+                <span className="font-medium">{NUTRIENT_UI[f].label}</span>
+                <span className="tnum text-ink-2">
+                  <AnimatedNumber value={totals[f]} className="font-semibold text-ink" />
+                  <span className="text-ink-3"> / {goals[f]}g</span>
+                </span>
+              </div>
+              <ProgressBar value={progress(totals[f], goals[f], 2)} color={NUTRIENT_UI[f].color} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 flex justify-between text-sm text-ink-2">
+        <span>
+          <AnimatedNumber value={totals.calories} className="font-semibold text-ink" /> eaten
+        </span>
+        <span>
+          goal <span className="tnum font-semibold text-ink">{goals.calories.toLocaleString()}</span>
+        </span>
+      </div>
+
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {EXTRAS.map((f) => {
+          const meta = NUTRIENT_UI[f]
+          const p = progress(totals[f], goals[f], 2)
+          const over = meta.limit && p > 1
+          return (
+            <motion.div key={f} layout transition={spring.ui} className="rounded-control bg-surface-2 px-3 py-2.5">
+              <div className="text-[11px] font-medium tracking-wide text-ink-2 uppercase">{meta.label}</div>
+              <div className={`mt-0.5 text-base leading-tight font-semibold ${over ? 'text-over' : ''}`}>
+                <AnimatedNumber value={totals[f]} />
+                <span className="text-xs font-normal text-ink-3">{meta.unit}</span>
+              </div>
+              <div className="tnum text-[11px] text-ink-3">
+                {meta.limit ? 'max' : 'of'} {goals[f].toLocaleString()}
+              </div>
+              <div className="mt-2">
+                <ProgressBar value={p} color={meta.color} limit={meta.limit} height={4} />
+              </div>
+            </motion.div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}

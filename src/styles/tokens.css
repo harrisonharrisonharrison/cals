@@ -1,0 +1,67 @@
+/*
+ * Design tokens — the ONE place to restyle the app.
+ * Components use these via Tailwind classes (bg-surface, text-ink, text-protein…)
+ * mapped in index.css. Change values here; don't hardcode colors in components.
+ */
+:root {
+  /* Surfaces */
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #efede8;
+  --line: #e4e1da;
+
+  /* Text */
+  --ink: #1c1b19;
+  --ink-2: #6d6a63;
+  --ink-3: #a19d94;
+
+  /* Brand + nutrient colors */
+  --accent: #2f8f6b;
+  --accent-ink: #ffffff;
+  --calories: #2f8f6b;
+  --protein: #e0685a;
+  --carbs: #e3a63b;
+  --fat: #5a8de0;
+  --fiber: #7aa35a;
+  --sugar: #c77bb6;
+  --sodium: #8a8f9c;
+  --over: #d9534f;
+  --danger: #d9534f;
+
+  /* Shape */
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 6px 20px rgb(0 0 0 / 0.05);
+  --shadow-float: 0 10px 30px rgb(0 0 0 / 0.18);
+
+  /* Type */
+  --font-sans: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0e;
+    --surface: #1b1b19;
+    --surface-2: #262623;
+    --line: #2f2e2b;
+
+    --ink: #f3f1ec;
+    --ink-2: #a8a49b;
+    --ink-3: #6f6c65;
+
+    --accent: #4cc496;
+    --accent-ink: #08130e;
+    --calories: #4cc496;
+    --protein: #f07f71;
+    --carbs: #f0b955;
+    --fat: #78a6f2;
+    --fiber: #95c174;
+    --sugar: #dc94cb;
+    --sodium: #a3a8b5;
+    --over: #f06b66;
+    --danger: #f06b66;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-float: 0 10px 30px rgb(0 0 0 / 0.6);
+  }
+}
