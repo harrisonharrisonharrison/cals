@@ -143,3 +143,20 @@ export const NUTRIENT_META: Record<NutrientField | MicroField, { label: string; 
   saturated_fat_g: { label: 'Saturated fat', unit: 'g' },
   cholesterol_mg: { label: 'Cholesterol', unit: 'mg' },
 }
+
+/** FDA label Daily Values (adults, 2020 rule) for %DV. */
+export const DAILY_VALUES: Record<MicroField, number> = {
+  potassium_mg: 4700,
+  calcium_mg: 1300,
+  iron_mg: 18,
+  magnesium_mg: 420,
+  vitamin_a_mcg: 900,
+  vitamin_c_mg: 90,
+  vitamin_d_mcg: 20,
+  vitamin_b12_mcg: 2.4,
+  saturated_fat_g: 20,
+  cholesterol_mg: 300,
+}
+
+/** Micros where the DV is a ceiling rather than a target. */
+export const LIMIT_MICROS: ReadonlySet<MicroField> = new Set(['saturated_fat_g', 'cholesterol_mg'])

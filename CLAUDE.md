@@ -11,7 +11,7 @@ Food is logged by pasting nutrition JSON from a Gemini Gem (no AI API calls). Re
 
 ## Layering rules (keep redesigns cheap)
 ```
-lib/        pure logic: schema (zod), parse, nutrition math, Gemini prompt. No React, no styling.
+lib/        pure logic: schema (zod, DAILY_VALUES), parse, nutrition math (percentDV), Gemini prompt. No React, no styling.
 data/       storage: Repo interface + firestoreRepo / localRepo, DataProvider (auth + repo choice).
 hooks/      one hook per screen's data (useDay, useHistory, useQuickAdd, useLogItems, useGoals,
             useBackup, useClipboardPaste, useAuthForm). Return plain data + actions. No JSX.

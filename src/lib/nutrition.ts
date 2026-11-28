@@ -1,4 +1,5 @@
 import {
+  DAILY_VALUES,
   EXTRA_FIELDS,
   MACRO_FIELDS,
   MEALS,
@@ -98,4 +99,9 @@ export function progress(value: number, goal: number, max = 1): number {
 export function entryToItem(e: Entry): FoodItem {
   const { id: _id, date: _d, meal: _m, loggedAt: _l, multiplier, ...item } = e
   return multiplier && multiplier !== 1 ? scaleItem(item, 1 / multiplier) : item
+}
+
+/** Percent of the FDA Daily Value, rounded to a whole number. */
+export function percentDV(field: MicroField, value: number): number {
+  return Math.round((value / DAILY_VALUES[field]) * 100)
 }

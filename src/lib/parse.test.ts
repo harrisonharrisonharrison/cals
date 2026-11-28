@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { extractJson, parseGeminiText } from './parse'
-import { scaleItem, sumItems } from './nutrition'
+import { percentDV, scaleItem, sumItems } from './nutrition'
 
 const item = { name: 'Eggs', calories: 140, protein_g: 12, carbs_g: 1, fat_g: 10 }
 
@@ -75,5 +75,12 @@ describe('nutrition', () => {
     expect(t.calories).toBe(210)
     expect(t.protein_g).toBe(18)
     expect(t.micros.iron_mg).toBe(1)
+  })
+})
+
+describe('percentDV', () => {
+  it('uses FDA daily values', () => {
+    expect(percentDV('vitamin_c_mg', 45)).toBe(50)
+    expect(percentDV('iron_mg', 4.2)).toBe(23)
   })
 })
