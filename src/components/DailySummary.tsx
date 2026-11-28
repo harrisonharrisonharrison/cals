@@ -17,18 +17,18 @@ export function DailySummary({ totals, goals }: Props) {
   const over = remaining < 0
 
   return (
-    <section className="rounded-card bg-surface p-5 shadow-card">
+    <section className="panel p-5">
       <div className="flex items-center gap-5">
-        <Ring value={progress(totals.calories, goals.calories, 2)} size={148} stroke={14} color={NUTRIENT_UI.calories.color}>
+        <Ring value={progress(totals.calories, goals.calories, 2)} size={148} stroke={15} color={NUTRIENT_UI.calories.color} colorEnd="var(--accent-2)">
           <div className="text-center">
-            <div className="text-[34px] leading-none font-bold tracking-tight">
+            <div className="title shine-text text-[36px] leading-none">
               <AnimatedNumber value={Math.abs(remaining)} />
             </div>
             <motion.div
               key={over ? 'over' : 'left'}
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`mt-1 text-xs font-medium ${over ? 'text-over' : 'text-ink-2'}`}
+              className={`label-caps mt-1.5 text-[10px] ${over ? 'text-over' : 'text-ink-2'}`}
             >
               {over ? 'kcal over' : 'kcal left'}
             </motion.div>
@@ -39,9 +39,11 @@ export function DailySummary({ totals, goals }: Props) {
           {MACROS.map((f) => (
             <div key={f}>
               <div className="mb-1 flex items-baseline justify-between text-sm">
-                <span className="font-medium">{NUTRIENT_UI[f].label}</span>
+                <span className="label-caps text-[11px]" style={{ color: NUTRIENT_UI[f].color }}>
+                  {NUTRIENT_UI[f].label}
+                </span>
                 <span className="tnum text-ink-2">
-                  <AnimatedNumber value={totals[f]} className="font-semibold text-ink" />
+                  <AnimatedNumber value={totals[f]} className="font-bold text-ink" />
                   <span className="text-ink-3"> / {goals[f]}g</span>
                 </span>
               </div>
@@ -53,10 +55,10 @@ export function DailySummary({ totals, goals }: Props) {
 
       <div className="mt-5 flex justify-between text-sm text-ink-2">
         <span>
-          <AnimatedNumber value={totals.calories} className="font-semibold text-ink" /> eaten
+          <AnimatedNumber value={totals.calories} className="font-bold text-ink" /> eaten
         </span>
         <span>
-          goal <span className="tnum font-semibold text-ink">{goals.calories.toLocaleString()}</span>
+          goal <span className="tnum font-bold text-ink">{goals.calories.toLocaleString()}</span>
         </span>
       </div>
 
@@ -66,9 +68,9 @@ export function DailySummary({ totals, goals }: Props) {
           const p = progress(totals[f], goals[f], 2)
           const over = meta.limit && p > 1
           return (
-            <motion.div key={f} layout transition={spring.ui} className="rounded-control bg-surface-2 px-3 py-2.5">
-              <div className="text-[11px] font-medium tracking-wide text-ink-2 uppercase">{meta.label}</div>
-              <div className={`mt-0.5 text-base leading-tight font-semibold ${over ? 'text-over' : ''}`}>
+            <motion.div key={f} layout transition={spring.ui} className="well rounded-control px-3 py-2.5">
+              <div className="label-caps text-[10px] text-ink-2">{meta.label}</div>
+              <div className={`mt-0.5 text-base leading-tight font-bold ${over ? 'text-over' : ''}`}>
                 <AnimatedNumber value={totals[f]} />
                 <span className="text-xs font-normal text-ink-3">{meta.unit}</span>
               </div>
@@ -76,7 +78,7 @@ export function DailySummary({ totals, goals }: Props) {
                 {meta.limit ? 'max' : 'of'} {goals[f].toLocaleString()}
               </div>
               <div className="mt-2">
-                <ProgressBar value={p} color={meta.color} limit={meta.limit} height={4} />
+                <ProgressBar value={p} color={meta.color} limit={meta.limit} height={6} />
               </div>
             </motion.div>
           )

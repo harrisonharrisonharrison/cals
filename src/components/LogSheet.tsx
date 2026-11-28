@@ -143,7 +143,7 @@ export function LogSheet({ open, onClose, onLog, dayLabel }: Props) {
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Paste Gemini's JSON here…"
                   rows={5}
-                  className="w-full resize-none rounded-control border border-line bg-surface-2 p-3 font-mono text-sm outline-none focus:border-accent"
+                  className="well w-full resize-none rounded-control p-3 font-mono text-sm outline-none focus:ring-2 focus:ring-accent"
                 />
                 <Button variant="secondary" onClick={() => accept(parseText(text))} disabled={!text.trim()}>
                   Add from text
@@ -153,13 +153,13 @@ export function LogSheet({ open, onClose, onLog, dayLabel }: Props) {
               <motion.button
                 {...press}
                 onClick={async () => accept(await pasteFromClipboard())}
-                className={`flex items-center gap-4 rounded-card border-2 border-dashed border-line p-5 text-left ${drafts.length ? 'py-4' : ''}`}
+                className={`panel flex items-center gap-4 p-5 text-left ${drafts.length ? 'py-4' : ''}`}
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink">
+                <span className="gel gel-accent grid size-12 shrink-0 place-items-center rounded-full">
                   {drafts.length ? <Plus size={22} /> : <ClipboardPaste size={22} />}
                 </span>
                 <span>
-                  <span className="block font-semibold">{drafts.length ? 'Paste another' : 'Paste from Gemini'}</span>
+                  <span className="title block text-lg">{drafts.length ? 'Paste another' : 'Paste from Gemini'}</span>
                   <span className="block text-sm text-ink-2">Reads the JSON on your clipboard</span>
                 </span>
               </motion.button>
@@ -215,7 +215,7 @@ function QuickList({ quick, onPick }: { quick: ReturnType<typeof useQuickAdd>; o
           <button
             key={w}
             onClick={() => setWhich(w)}
-            className={`rounded-full px-3 py-1.5 font-medium ${which === w ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-2'}`}
+            className={`rounded-full px-3 py-1.5 font-medium ${which === w ? 'gel gel-ink' : 'gel gel-neutral text-ink-2'}`}
           >
             {w === 'recent' ? 'Recent' : 'Saved'}
           </button>
@@ -230,7 +230,7 @@ function QuickList({ quick, onPick }: { quick: ReturnType<typeof useQuickAdd>; o
         {items.map((item) => (
           <motion.div key={item.name} layout className="flex items-center gap-2 rounded-control px-1">
             <motion.button {...press} onClick={() => onPick(item)} className="flex min-w-0 flex-1 items-center gap-3 py-2.5 text-left">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-accent">
+              <span className="gel gel-neutral grid size-8 shrink-0 place-items-center rounded-full text-accent">
                 <Plus size={16} />
               </span>
               <span className="min-w-0 flex-1">

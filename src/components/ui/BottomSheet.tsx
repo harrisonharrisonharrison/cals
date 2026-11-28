@@ -37,7 +37,7 @@ export function BottomSheet({ open, onClose, title, children, footer }: Props) {
       {open && (
         <div className="fixed inset-0 z-50">
           <motion.div
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 bg-black/55"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -46,7 +46,7 @@ export function BottomSheet({ open, onClose, title, children, footer }: Props) {
           <motion.div
             role="dialog"
             aria-modal
-            className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[92dvh] max-w-lg flex-col rounded-t-[28px] bg-surface shadow-float"
+            className="panel absolute inset-x-0 bottom-0 mx-auto flex max-h-[92dvh] max-w-lg flex-col rounded-t-[26px] rounded-b-none border-b-0 shadow-float"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -59,8 +59,8 @@ export function BottomSheet({ open, onClose, title, children, footer }: Props) {
             onDragEnd={onDragEnd}
           >
             <div className="cursor-grab touch-none px-5 pt-2.5 pb-2" onPointerDown={(e) => controls.start(e)}>
-              <div className="mx-auto h-1.5 w-10 rounded-full bg-line" />
-              {title && <div className="mt-3 text-lg font-semibold">{title}</div>}
+              <div className="gel gel-neutral mx-auto h-2 w-12 rounded-full" />
+              {title && <div className="title mt-3 text-xl">{title}</div>}
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">{children}</div>
             {footer && (

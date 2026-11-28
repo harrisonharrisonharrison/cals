@@ -28,7 +28,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           {toast && (
             <motion.div
               key={toast.key}
-              className="pointer-events-auto flex items-center gap-4 rounded-full bg-ink px-5 py-3 text-sm text-bg shadow-float"
+              className="gel gel-ink pointer-events-auto flex items-center gap-4 rounded-full px-5 py-3 text-sm shadow-float"
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <span>{toast.message}</span>
               {toast.action && (
                 <button
-                  className="font-semibold text-accent"
+                  className="font-bold text-[var(--accent-top)]"
                   onClick={() => {
                     toast.action!.onClick()
                     setToast(null)

@@ -27,15 +27,15 @@ export function SwipeRow({ children, onDelete, onTap }: Props) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-control">
+    <div className="relative overflow-hidden rounded-control border border-[var(--chrome-edge)] shadow-card">
       <div className="absolute inset-0 flex items-center justify-end bg-danger pr-5 text-white">
         <motion.div style={{ opacity: iconOpacity, scale: iconScale }}>
           <Trash2 size={20} />
         </motion.div>
       </div>
       <motion.div
-        className="relative bg-surface"
-        style={{ x, touchAction: 'pan-y' }}
+        className="relative"
+        style={{ x, touchAction: 'pan-y', background: 'var(--panel-bg)', boxShadow: 'var(--bevel)' }}
         drag="x"
         dragDirectionLock
         dragConstraints={{ left: 0, right: 0 }}

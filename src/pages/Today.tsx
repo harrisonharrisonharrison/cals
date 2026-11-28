@@ -43,7 +43,7 @@ export function Today({ date, onDateChange }: Props) {
   return (
     <div className="flex flex-col gap-5">
       <header className="flex items-center justify-between pt-2">
-        <motion.button {...press} onClick={() => go(-1)} className="grid size-10 place-items-center rounded-full bg-surface shadow-card" aria-label="Previous day">
+        <motion.button {...press} onClick={() => go(-1)} className="gel gel-neutral grid size-10 place-items-center rounded-full" aria-label="Previous day">
           <ChevronLeft size={20} />
         </motion.button>
         <div className="text-center">
@@ -55,7 +55,7 @@ export function Today({ date, onDateChange }: Props) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: direction * -30 }}
               transition={spring.ui}
-              className="text-2xl font-bold tracking-tight"
+              className="title shine-text text-3xl"
             >
               {formatDateKey(date, today)}
             </motion.h1>
@@ -72,7 +72,7 @@ export function Today({ date, onDateChange }: Props) {
           {...press}
           onClick={() => go(1)}
           disabled={day.isToday}
-          className="grid size-10 place-items-center rounded-full bg-surface shadow-card disabled:opacity-30"
+          className="gel gel-neutral grid size-10 place-items-center rounded-full disabled:opacity-30"
           aria-label="Next day"
         >
           <ChevronRight size={20} />

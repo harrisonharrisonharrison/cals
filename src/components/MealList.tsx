@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { Utensils } from 'lucide-react'
 import { MEALS, type Entry, type Meal } from '../lib/schema'
 import { sumItems } from '../lib/nutrition'
 import { spring } from '../styles/motion'
@@ -17,8 +18,8 @@ export function MealList({ byMeal, onDelete, onOpen }: Props) {
   if (!meals.length) {
     return (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-10 text-center text-ink-2">
-        <div className="text-3xl">🍽️</div>
-        <p className="mt-2 font-medium text-ink">Nothing logged yet</p>
+        <div className="gel gel-neutral mx-auto grid size-16 place-items-center rounded-full text-ink-2"><Utensils size={28} /></div>
+        <p className="title mt-3 text-lg text-ink">Nothing logged yet</p>
         <p className="mt-1 text-sm">Tap + and paste what Gemini gives you.</p>
       </motion.div>
     )
@@ -30,7 +31,7 @@ export function MealList({ byMeal, onDelete, onOpen }: Props) {
         {meals.map((meal) => (
           <motion.section key={meal} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={spring.ui}>
             <div className="mb-2 flex items-baseline justify-between px-1">
-              <h3 className="font-semibold">{MEAL_LABEL[meal]}</h3>
+              <h3 className="label-caps text-sm">{MEAL_LABEL[meal]}</h3>
               <span className="tnum text-sm text-ink-2">{sumItems(byMeal[meal]).calories.toLocaleString()} kcal</span>
             </div>
             <div className="flex flex-col gap-2">
@@ -73,7 +74,7 @@ function EntryRow({ entry }: { entry: Entry }) {
         </div>
       </div>
       <div className="tnum text-right">
-        <div className="font-semibold">{entry.calories.toLocaleString()}</div>
+        <div className="title text-lg leading-none">{entry.calories.toLocaleString()}</div>
         <div className="text-[11px] text-ink-3">kcal</div>
       </div>
     </div>

@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { Button } from '../components/ui/Button'
-import { Ring } from '../components/ui/Ring'
 import { useAuthForm } from '../hooks/useAuthForm'
 import { fadeUp, spring } from '../styles/motion'
 
@@ -13,8 +12,8 @@ export function Login() {
   return (
     <div className="mx-auto flex min-h-full max-w-sm flex-col justify-center px-6 pt-safe pb-safe">
       <motion.div {...fadeUp} transition={spring.ui} className="flex flex-col items-center text-center">
-        <Ring value={0.72} size={84} stroke={10} color="var(--calories)" />
-        <h1 className="mt-5 text-3xl font-bold tracking-tight">cals</h1>
+        <img src="/face-hud.png" alt="" className="size-28 drop-shadow-[0_4px_8px_rgb(0_0_0/0.5)]" />
+        <h1 className="title shine-text mt-5 text-5xl">cals</h1>
         <p className="mt-1 text-ink-2">Snap it, ask Gemini, paste it.</p>
       </motion.div>
 
@@ -31,7 +30,7 @@ export function Login() {
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded-control border border-line bg-surface px-4 py-3.5 outline-none focus:border-accent"
+          className="well rounded-full px-5 py-3.5 outline-none focus:ring-2 focus:ring-accent"
           required
         />
         <input
@@ -40,7 +39,7 @@ export function Login() {
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="rounded-control border border-line bg-surface px-4 py-3.5 outline-none focus:border-accent"
+          className="well rounded-full px-5 py-3.5 outline-none focus:ring-2 focus:ring-accent"
           required
           minLength={6}
         />

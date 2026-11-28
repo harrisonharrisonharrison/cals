@@ -27,10 +27,10 @@ export function MicrosCard({ micros }: Props) {
     .join(' · ')
 
   return (
-    <section className="rounded-card bg-surface shadow-card">
+    <section className="panel">
       <button className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left" onClick={() => setOpen((o) => !o)}>
         <span className="min-w-0">
-          <span className="block font-semibold">Micronutrients</span>
+          <span className="label-caps block text-sm">Micronutrients</span>
           {!open && preview && <span className="tnum block truncate text-xs text-ink-2">{preview}</span>}
         </span>
         <span className="flex shrink-0 items-center gap-1 text-sm text-ink-2">
@@ -51,8 +51,8 @@ export function MicrosCard({ micros }: Props) {
           >
             <div className="flex flex-col gap-3 px-5 pb-4">
               <div className="flex justify-between text-[11px] text-ink-3">
-                <span className="font-medium uppercase">Nutrient</span>
-                <span className="font-medium uppercase">% Daily Value</span>
+                <span className="label-caps">Nutrient</span>
+                <span className="label-caps">% Daily Value</span>
               </div>
               {rows.map(({ f, value, dv, limit }) => (
                 <div key={f}>

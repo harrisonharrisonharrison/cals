@@ -9,18 +9,26 @@ interface Props {
   height?: number
 }
 
-export function ProgressBar({ value, color, limit, height = 8 }: Props) {
+/** Gel tube in a recessed well. */
+export function ProgressBar({ value, color, limit, height = 10 }: Props) {
   const over = value > 1
   const shown = Math.min(1, Math.max(0, value))
+  const c = limit && over ? 'var(--over)' : color
   return (
-    <div className="w-full overflow-hidden rounded-full bg-surface-2" style={{ height }}>
+    <div className="well w-full overflow-hidden rounded-full p-px" style={{ height }}>
       <motion.div
-        className="h-full rounded-full"
-        style={{ background: limit && over ? 'var(--over)' : color, originX: 0 }}
+        className="relative h-full overflow-hidden rounded-full"
+        style={{
+          background: `linear-gradient(180deg, color-mix(in srgb, ${c} 70%, white) 0%, ${c} 55%, color-mix(in srgb, ${c} 70%, black) 100%)`,
+          boxShadow: `0 0 6px color-mix(in srgb, ${c} 50%, transparent)`,
+          originX: 0,
+        }}
         initial={{ scaleX: 0 }}
         animate={{ scaleX: shown }}
         transition={spring.fill}
-      />
+      >
+        <span className="absolute inset-x-1 top-px h-[38%] rounded-full bg-white/50" />
+      </motion.div>
     </div>
   )
 }

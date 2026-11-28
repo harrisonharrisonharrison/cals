@@ -32,7 +32,7 @@ export function Settings() {
 
   return (
     <div className="flex flex-col gap-5 pt-2">
-      <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
+      <h1 className="title shine-text text-3xl">Settings</h1>
 
       <Card title="Daily goals">
         <div className="flex flex-col divide-y divide-line">
@@ -50,7 +50,7 @@ export function Settings() {
                   min={0}
                   value={draft[f] || ''}
                   onChange={(e) => setDraft({ ...draft, [f]: Number(e.target.value) || 0 })}
-                  className="tnum w-20 rounded-lg bg-surface-2 px-2 py-1 text-right font-semibold outline-none focus:ring-2 focus:ring-accent"
+                  className="well tnum w-20 rounded-lg px-2 py-1 text-right font-semibold outline-none focus:ring-2 focus:ring-accent"
                 />
                 <span className="w-8 text-xs text-ink-3">{NUTRIENT_UI[f].unit}</span>
               </span>
@@ -79,7 +79,7 @@ export function Settings() {
           <li>Paste the instructions below and save it as “Calories”.</li>
           <li>Send it a photo or description, copy its reply, tap + then Paste.</li>
         </ol>
-        <pre className="mt-3 max-h-40 overflow-auto rounded-control bg-surface-2 p-3 text-[11px] leading-relaxed whitespace-pre-wrap text-ink-2">
+        <pre className="well mt-3 max-h-40 overflow-auto rounded-control p-3 text-[11px] leading-relaxed whitespace-pre-wrap text-ink-2">
           {GEMINI_GEM_INSTRUCTIONS}
         </pre>
         <Button block variant="secondary" className="mt-3" onClick={copy}>
@@ -129,8 +129,8 @@ export function Settings() {
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-card bg-surface p-5 shadow-card">
-      <h2 className="mb-3 font-semibold">{title}</h2>
+    <section className="panel p-5">
+      <h2 className="label-caps mb-3 text-sm">{title}</h2>
       {children}
     </section>
   )

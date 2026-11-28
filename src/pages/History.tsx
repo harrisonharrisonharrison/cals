@@ -17,14 +17,14 @@ export function History({ onOpenDay }: Props) {
 
   return (
     <div className="flex flex-col gap-5 pt-2">
-      <h1 className="text-2xl font-bold tracking-tight">History</h1>
+      <h1 className="title shine-text text-3xl">History</h1>
       <Segmented options={[{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }]} value={range} onChange={setRange} />
 
-      <section className="rounded-card bg-surface p-5 shadow-card">
+      <section className="panel p-5">
         <div className="flex items-baseline justify-between">
           <div>
             <div className="text-sm text-ink-2">Avg calories</div>
-            <div className="text-3xl font-bold tracking-tight">
+            <div className="title shine-text text-4xl">
               <AnimatedNumber value={h.average.calories} />
               <span className="ml-1 text-sm font-normal text-ink-2">/ {h.goals.calories.toLocaleString()}</span>
             </div>
@@ -39,11 +39,11 @@ export function History({ onOpenDay }: Props) {
         <CalorieChart days={h.days} goal={h.goals.calories} onOpenDay={onOpenDay} />
       </section>
 
-      <section className="rounded-card bg-surface p-5 shadow-card">
-        <h2 className="mb-3 font-semibold">Average macros</h2>
+      <section className="panel p-5">
+        <h2 className="label-caps mb-3 text-sm">Average macros</h2>
         <div className="grid grid-cols-3 gap-3">
           {MACROS.map((f) => (
-            <div key={f} className="rounded-control bg-surface-2 p-3">
+            <div key={f} className="well rounded-control p-3">
               <div className="text-xs font-medium" style={{ color: NUTRIENT_UI[f].color }}>
                 {NUTRIENT_UI[f].label}
               </div>
@@ -92,7 +92,12 @@ function CalorieChart({ days, goal, onOpenDay }: { days: DaySummary[]; goal: num
               <div className="relative flex w-full flex-1 items-end">
                 <motion.div
                   className="w-full rounded-t-md rounded-b-sm"
-                  style={{ background: over ? 'var(--over)' : 'var(--calories)', opacity: d.date === today ? 1 : 0.8, originY: 1 }}
+                  style={{
+                    background: `linear-gradient(90deg, color-mix(in srgb, ${over ? 'var(--over)' : 'var(--calories)'} 70%, white), ${over ? 'var(--over)' : 'var(--calories)'} 45%, color-mix(in srgb, ${over ? 'var(--over)' : 'var(--calories)'} 60%, black))`,
+                    boxShadow: 'inset 0 1px 0 rgb(255 255 255 / 0.5)',
+                    opacity: d.date === today ? 1 : 0.85,
+                    originY: 1,
+                  }}
                   initial={{ height: 0 }}
                   animate={{ height: `${Math.max(pct, d.count ? 2 : 0)}%` }}
                   transition={{ ...spring.fill, delay: i * 0.015 }}

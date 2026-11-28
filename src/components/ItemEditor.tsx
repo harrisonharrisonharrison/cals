@@ -27,13 +27,13 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
   const setMult = (m: number) => onChange(item, Math.max(0.25, Math.round(m * 4) / 4))
 
   return (
-    <motion.div layout transition={spring.ui} className="rounded-card border border-line bg-surface p-4">
+    <motion.div layout transition={spring.ui} className="panel p-4">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <input
             value={item.name}
             onChange={(e) => onChange({ ...item, name: e.target.value }, multiplier)}
-            className="w-full truncate bg-transparent font-semibold outline-none"
+            className="title w-full truncate bg-transparent text-lg outline-none"
             aria-label="Food name"
           />
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
@@ -57,7 +57,7 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
 
       <div className="mt-3 flex items-end justify-between">
         <div>
-          <span className="text-3xl font-bold tracking-tight">
+          <span className="title shine-text text-4xl">
             <AnimatedNumber value={scaled.calories} />
           </span>
           <span className="ml-1 text-sm text-ink-2">kcal</span>
@@ -78,13 +78,13 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
             key={p}
             {...press}
             onClick={() => setMult(p)}
-            className={`relative flex-1 rounded-full py-2 text-sm font-semibold ${multiplier === p ? 'text-accent-ink' : 'bg-surface-2 text-ink-2'}`}
+            className={`relative flex-1 rounded-full py-2 text-sm font-semibold ${multiplier === p ? 'text-accent-ink' : 'well text-ink-2'}`}
           >
-            {multiplier === p && <motion.span layoutId={`portion-${uid}`} className="absolute inset-0 rounded-full bg-accent" transition={spring.ui} />}
+            {multiplier === p && <motion.span layoutId={`portion-${uid}`} className="gel gel-accent absolute inset-0 rounded-full" transition={spring.ui} />}
             <span className="relative">×{p}</span>
           </motion.button>
         ))}
-        <div className="ml-1 flex items-center rounded-full bg-surface-2">
+        <div className="well ml-1 flex items-center rounded-full">
           <motion.button {...press} onClick={() => setMult(multiplier - 0.25)} className="grid size-9 place-items-center" aria-label="Less">
             <Minus size={16} />
           </motion.button>
@@ -114,7 +114,7 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
             <p className="mt-3 mb-2 text-xs text-ink-3">Values for ×1 portion.</p>
             <div className="grid grid-cols-2 gap-2">
               {EDITABLE.map((f) => (
-                <label key={f} className="flex items-center justify-between rounded-control bg-surface-2 px-3 py-2">
+                <label key={f} className="well flex items-center justify-between rounded-control px-3 py-2">
                   <span className="text-sm text-ink-2">{NUTRIENT_UI[f].label}</span>
                   <span className="flex items-baseline gap-1">
                     <input
@@ -144,7 +144,7 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
 function ConfidenceBadge({ level }: { level: 'low' | 'medium' | 'high' }) {
   const color = level === 'high' ? 'var(--fiber)' : level === 'medium' ? 'var(--carbs)' : 'var(--over)'
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 font-medium">
+    <span className="well inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-medium">
       <span className="size-1.5 rounded-full" style={{ background: color }} />
       {level} confidence
     </span>
