@@ -7,7 +7,7 @@ Food is logged by pasting nutrition JSON from a Gemini Gem (no AI API calls). Re
 - `npm test`: vitest (parser + nutrition math)
 - `npm run build`: type check + production build
 - `npm run deploy`: build + `firebase deploy` (hosting + Firestore rules)
-- `node scripts/make-icons.mjs`: regenerate the PNG app icons
+- `node scripts/make-icons.mjs`: regenerate the app icons and `public/face-hud.png` from `public/face.png` (needs `sharp`)
 
 ## Layering rules (keep redesigns cheap)
 ```
