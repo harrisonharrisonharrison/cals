@@ -32,6 +32,7 @@ The parser is forgiving. It handles code fences, chatter around the JSON, smart 
 - **Installable PWA:** add it to your iPhone home screen for a full-screen app with its own icon.
 
 <br clear="right" />
+
 ## Run locally
 
 ```sh
