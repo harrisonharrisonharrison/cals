@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'cals — calorie tracker',
         short_name: 'cals',
         description: 'Log food by pasting nutrition JSON from Gemini.',
-        theme_color: '#2f8f6b',
+        theme_color: '#e0243a',
         background_color: '#f6f5f2',
         display: 'standalone',
         orientation: 'portrait',

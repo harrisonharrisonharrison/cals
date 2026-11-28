@@ -16,17 +16,17 @@
   --ink-3: #a19d94;
 
   /* Brand + nutrient colors */
-  --accent: #2f8f6b;
+  --accent: #e0243a;
   --accent-ink: #ffffff;
-  --calories: #2f8f6b;
-  --protein: #e0685a;
-  --carbs: #e3a63b;
+  --calories: #e0243a;
+  --protein: #f28a1e;
+  --carbs: #e5b416;
   --fat: #5a8de0;
   --fiber: #7aa35a;
   --sugar: #c77bb6;
   --sodium: #8a8f9c;
-  --over: #d9534f;
-  --danger: #d9534f;
+  --over: #9b3cff;
+  --danger: #d41f33;
 
   /* Shape */
   --radius-card: 22px;
@@ -49,17 +49,17 @@
     --ink-2: #a8a49b;
     --ink-3: #6f6c65;
 
-    --accent: #4cc496;
-    --accent-ink: #08130e;
-    --calories: #4cc496;
-    --protein: #f07f71;
-    --carbs: #f0b955;
+    --accent: #ff3b4e;
+    --accent-ink: #ffffff;
+    --calories: #ff3b4e;
+    --protein: #ff9a33;
+    --carbs: #ffcc33;
     --fat: #78a6f2;
     --fiber: #95c174;
     --sugar: #dc94cb;
     --sodium: #a3a8b5;
-    --over: #f06b66;
-    --danger: #f06b66;
+    --over: #b56bff;
+    --danger: #ff3b4e;
 
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-float: 0 10px 30px rgb(0 0 0 / 0.6);
