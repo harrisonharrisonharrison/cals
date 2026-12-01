@@ -84,3 +84,33 @@ describe('percentDV', () => {
     expect(percentDV('iron_mg', 4.2)).toBe(23)
   })
 })
+
+describe('confidence ratings', () => {
+  const first = (raw: object) => {
+    const r = parseGeminiText(JSON.stringify(raw))
+    if (!r.ok) throw new Error(r.error)
+    return r.data.items[0]
+  }
+
+  it('reads separate portion and nutrition confidence', () => {
+    const i = first({ ...item, portion_confidence: 'low', nutrition_confidence: 'high' })
+    expect(i.portion_confidence).toBe('low')
+    expect(i.nutrition_confidence).toBe('high')
+  })
+
+  it('accepts the nested { confidence: { portion, nutrition } } form', () => {
+    const i = first({ ...item, confidence: { portion: 'medium', nutrition: 'low' } })
+    expect(i).toMatchObject({ portion_confidence: 'medium', nutrition_confidence: 'low' })
+    expect(i.confidence).toBeUndefined()
+  })
+
+  it('normalizes case and drops unknown values', () => {
+    const i = first({ ...item, portion_confidence: ' High ', nutrition_confidence: 'very sure' })
+    expect(i.portion_confidence).toBe('high')
+    expect(i.nutrition_confidence).toBeUndefined()
+  })
+
+  it('keeps the legacy single rating', () => {
+    expect(first({ ...item, confidence: 'medium' }).confidence).toBe('medium')
+  })
+})

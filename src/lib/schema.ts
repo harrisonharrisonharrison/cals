@@ -6,7 +6,7 @@ import { z } from 'zod'
  * definitions, so the app and the prompt never drift apart.
  */
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 export const MEALS = ['breakfast', 'lunch', 'dinner', 'snack'] as const
 export type Meal = (typeof MEALS)[number]
@@ -54,7 +54,29 @@ const microsShape = Object.fromEntries(MICRO_FIELDS.map((f) => [f, optNum])) as 
   typeof optNum
 >
 
-export const FoodItemSchema = z.object({
+/** "Medium", " high " → "medium" / "high"; anything else is dropped. */
+const confidence = z
+  .preprocess((v) => (typeof v === 'string' ? v.trim().toLowerCase() : v), z.enum(CONFIDENCE))
+  .optional()
+  .catch(undefined)
+
+/**
+ * Accept the nested form Gemini sometimes produces —
+ * "confidence": { "portion": "low", "nutrition": "high" } — as the flat fields.
+ */
+function normalizeConfidence(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw
+  const o = { ...(raw as Record<string, unknown>) }
+  if (o.confidence && typeof o.confidence === 'object') {
+    const c = o.confidence as Record<string, unknown>
+    o.portion_confidence ??= c.portion ?? c.portion_confidence
+    o.nutrition_confidence ??= c.nutrition ?? c.nutrition_confidence
+    delete o.confidence
+  }
+  return o
+}
+
+export const FoodItemSchema = z.preprocess(normalizeConfidence, z.object({
   name: z.string().trim().min(1),
   serving: z.string().trim().optional().catch(undefined),
   calories: num,
@@ -75,8 +97,13 @@ export const FoodItemSchema = z.object({
       return Object.keys(clean).length ? (clean as Partial<Record<MicroField, number>>) : undefined
     })
     .optional(),
-  confidence: z.enum(CONFIDENCE).optional().catch(undefined),
-})
+  /** How sure Gemini is about the amount (size/weight) eaten. */
+  portion_confidence: confidence,
+  /** How sure Gemini is about the nutrient values for that amount. */
+  nutrition_confidence: confidence,
+  /** Schema v1's single rating. Still read for old entries and older Gem setups. */
+  confidence: confidence,
+}))
 
 export const MealPayloadSchema = z.object({
   version: z.number().optional(),

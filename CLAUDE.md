@@ -37,6 +37,7 @@ pages/          Today, History, Settings, Login. Compose hooks + components.
 - Gemini JSON schema: `src/lib/schema.ts` (single source of truth). `GEMINI_GEM_INSTRUCTIONS` in `lib/geminiPrompt.ts` is generated from it. Bump `SCHEMA_VERSION` when changing required fields.
 - The parser (`lib/parse.ts`) tolerates code fences, surrounding prose, smart quotes, trailing commas, "45g" strings, a bare item or an array, and drops invalid optional fields instead of failing.
 - Firestore: `users/{uid}/entries/{id}`, `users/{uid}/favorites/{id}`, `users/{uid}/settings/goals`. Rules are in `firestore.rules`.
+- Each item has two independent Gemini ratings: `portion_confidence` (how much was eaten) and `nutrition_confidence` (nutrient values for that amount). The schema also accepts a nested `confidence: { portion, nutrition }` and keeps v1's single `confidence` for old entries. They're shown by `components/ConfidenceBadges.tsx`.
 - Stored entry nutrients already have the portion `multiplier` applied. `entryToItem()` reverses it.
 - Firestore writes are deliberately not awaited, so they apply locally at once and sync when online.
 

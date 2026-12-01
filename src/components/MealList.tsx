@@ -5,6 +5,7 @@ import { sumItems } from '../lib/nutrition'
 import { spring } from '../styles/motion'
 import { MEAL_LABEL } from './nutrients'
 import { SwipeRow } from './ui/SwipeRow'
+import { ConfidenceBadges } from './ConfidenceBadges'
 
 interface Props {
   byMeal: Record<Meal, Entry[]>
@@ -64,8 +65,9 @@ function EntryRow({ entry }: { entry: Entry }) {
     <div className="flex cursor-pointer items-center gap-3 px-4 py-3 select-none">
       <div className="min-w-0 flex-1">
         <div className="truncate font-medium">{entry.name}</div>
-        <div className="mt-0.5 flex gap-2.5 text-xs text-ink-2">
+        <div className="mt-0.5 flex items-center gap-2.5 text-xs text-ink-2">
           {entry.serving && <span className="truncate">{entry.serving}{entry.multiplier !== 1 && ` ×${entry.multiplier}`}</span>}
+          <ConfidenceBadges item={entry} compact />
         </div>
         <div className="tnum mt-1 flex gap-3 text-xs font-medium">
           <span style={{ color: 'var(--protein)' }}>P {Math.round(entry.protein_g)}</span>

@@ -6,6 +6,7 @@ import type { FoodItem, NutrientField } from '../lib/schema'
 import { press, spring } from '../styles/motion'
 import { NUTRIENT_UI } from './nutrients'
 import { AnimatedNumber } from './ui/AnimatedNumber'
+import { ConfidenceBadges, confidenceHint } from './ConfidenceBadges'
 
 const PORTIONS = [0.5, 1, 1.5, 2]
 const EDITABLE: NutrientField[] = ['calories', 'protein_g', 'carbs_g', 'fat_g', 'fiber_g', 'sugar_g', 'sodium_mg']
@@ -24,6 +25,7 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
   const [editing, setEditing] = useState(false)
   const uid = useId()
   const scaled = scaleItem(item, multiplier)
+  const hint = confidenceHint(item)
   const setMult = (m: number) => onChange(item, Math.max(0.25, Math.round(m * 4) / 4))
 
   return (
@@ -38,7 +40,7 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
           />
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
             {item.serving && <span>{item.serving}</span>}
-            {item.confidence && <ConfidenceBadge level={item.confidence} />}
+            <ConfidenceBadges item={item} />
           </div>
         </div>
         {onToggleFavorite && (
@@ -97,6 +99,8 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
         </div>
       </div>
 
+      {hint && <p className="mt-3 text-xs text-ink-2">{hint}</p>}
+
       <button onClick={() => setEditing((e) => !e)} className="mt-3 flex items-center gap-1.5 text-sm font-medium text-ink-2">
         <SlidersHorizontal size={14} />
         {editing ? 'Done editing' : 'Adjust numbers'}
@@ -138,15 +142,5 @@ export function ItemEditor({ item, multiplier, onChange, favorite, onToggleFavor
         )}
       </AnimatePresence>
     </motion.div>
-  )
-}
-
-function ConfidenceBadge({ level }: { level: 'low' | 'medium' | 'high' }) {
-  const color = level === 'high' ? 'var(--fiber)' : level === 'medium' ? 'var(--carbs)' : 'var(--over)'
-  return (
-    <span className="well inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-medium">
-      <span className="size-1.5 rounded-full" style={{ background: color }} />
-      {level} confidence
-    </span>
   )
 }

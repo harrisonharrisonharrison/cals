@@ -15,7 +15,8 @@ const example = {
       sugar_g: 5,
       sodium_mg: 1400,
       micros: { potassium_mg: 900, iron_mg: 4.2, calcium_mg: 210, vitamin_c_mg: 18 },
-      confidence: 'medium',
+      portion_confidence: 'medium',
+      nutrition_confidence: 'high',
     },
   ],
 }
@@ -36,6 +37,9 @@ Rules:
 - All values are plain numbers (no units, no strings, no ranges). Use your best single estimate.
 - "serving": a short human description of the portion you assumed, including an estimated weight when possible.
 - "meal": one of ${MEALS.map((m) => `"${m}"`).join(', ')} if I mention it or it's obvious; otherwise omit it.
-- "confidence": one of ${CONFIDENCE.map((c) => `"${c}"`).join(', ')} reflecting how sure you are about the portion size and nutrients.
+- Rate two kinds of confidence separately on every item, each one of ${CONFIDENCE.map((c) => `"${c}"`).join(', ')}:
+  - "portion_confidence": how sure you are about HOW MUCH was eaten. High when I give a weight or count or it's a standard package; medium when you can judge scale from the plate or utensils; low when the amount is hidden, piled or has no scale reference.
+  - "nutrition_confidence": how sure you are about the nutrient values FOR THAT AMOUNT. High for packaged foods, chain-restaurant items or simple whole foods; medium for common home dishes; low for mixed or sauced dishes, unknown recipes or hidden oils and dressings.
+  - Rate them independently. A clearly visible bowl of a mystery stew is high portion but low nutrition. A known snack bar half out of frame is low portion but high nutrition.
 - Estimate portion sizes from visual cues (plate size, utensils, packaging). If I give a weight, brand or restaurant, use it.
 - If the photo isn't food, reply with {"items": []}.`
