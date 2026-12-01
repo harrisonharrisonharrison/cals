@@ -1,10 +1,11 @@
 import { motion } from 'motion/react'
-import { Cloud, Copy, Download, HardDrive, LogOut, Upload } from 'lucide-react'
+import { Cloud, Copy, Download, HardDrive, LogOut, RefreshCw, Upload } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NUTRIENT_UI } from '../components/nutrients'
 import { Button } from '../components/ui/Button'
 import { useToast } from '../components/ui/Toast'
 import { useData } from '../data/DataProvider'
+import { useAppUpdate } from '../hooks/useAppUpdate'
 import { useBackup } from '../hooks/useBackup'
 import { useGoals } from '../hooks/useGoals'
 import { GEMINI_GEM_INSTRUCTIONS } from '../lib/geminiPrompt'
@@ -17,6 +18,7 @@ export function Settings() {
   const { goals, saveGoals } = useGoals()
   const { mode, user, signOut } = useData()
   const backup = useBackup()
+  const update = useAppUpdate()
   const toast = useToast()
   const [draft, setDraft] = useState(goals)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -85,6 +87,20 @@ export function Settings() {
         <Button block variant="secondary" className="mt-3" onClick={copy}>
           <Copy size={16} /> Copy instructions
         </Button>
+      </Card>
+
+      <Card title="App">
+        <div className="mb-3 flex items-center justify-between text-sm text-ink-2">
+          <span>Version</span>
+          <span className="tnum">
+            built {update.builtAt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })},{' '}
+            {update.builtAt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}
+          </span>
+        </div>
+        <Button block variant="secondary" disabled={update.checking} onClick={async () => toast({ message: await update.check() })}>
+          <RefreshCw size={16} className={update.checking ? 'animate-spin' : ''} /> Check for updates
+        </Button>
+        <p className="mt-2 text-xs text-ink-3">Updates also install by themselves when you reopen the app. You don't need to re-add the home screen icon.</p>
       </Card>
 
       <Card title="Data">

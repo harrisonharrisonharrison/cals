@@ -41,6 +41,11 @@ pages/          Today, History, Settings, Login. Compose hooks + components.
 - Stored entry nutrients already have the portion `multiplier` applied. `entryToItem()` reverses it.
 - Firestore writes are deliberately not awaited, so they apply locally at once and sync when online.
 
+## PWA updates
+- `src/pwa.ts` registers the service worker through `virtual:pwa-register`. It checks for a new version when the app returns to the foreground and every 30 min, and the page reloads into it automatically (`registerType: 'autoUpdate'`). Settings → App shows the build time and has a "Check for updates" button (`hooks/useAppUpdate.ts`).
+- Keep `injectRegister` at its default `'auto'`. In this vite-plugin-pwa version, that's what enables `skipWaiting` + `clientsClaim`.
+- Code updates never need the home-screen icon re-added. Only a changed icon does, because iOS caches it at install.
+
 ## Face HUD
 - `lib/hurt.ts` maps today's calories ÷ goal to `{ kind: hungry | fueled | stuffed, level 0–4, label }`. It works like a health bar: hurt when hungry, healthy at 90–110% of goal, hurt again when well over.
 - `FaceHud` layers effects over `/face-hud.png`. Overlays are clipped to the face with a CSS mask of the same image. Landmark coordinates (eyes and cheeks, in a 0–100 viewBox) are constants at the top of the file. Re-check them if `face.png` changes.

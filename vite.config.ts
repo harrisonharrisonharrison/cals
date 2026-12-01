@@ -5,11 +5,16 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  define: {
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      // 'auto' (default) sees src/pwa.ts's virtual:pwa-register import and doesn't inject its own script.
+      // Leave it: in this plugin version it's also what turns on skipWaiting + clientsClaim.
       includeAssets: ['favicon-64.png', 'apple-touch-icon.png', 'face-hud.png'],
       manifest: {
         name: 'cals — calorie tracker',
