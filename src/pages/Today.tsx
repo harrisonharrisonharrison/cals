@@ -5,6 +5,7 @@ import { DailySummary } from '../components/DailySummary'
 import { EntrySheet } from '../components/EntrySheet'
 import { MealList } from '../components/MealList'
 import { MicrosCard } from '../components/MicrosCard'
+import { DailyTrackers } from '../components/DailyTrackers'
 import { useToast } from '../components/ui/Toast'
 import { useDay } from '../hooks/useDay'
 import { formatDateKey, fromDateKey, shiftDateKey, toDateKey } from '../lib/nutrition'
@@ -84,6 +85,7 @@ export function Today({ date, onDateChange }: Props) {
       </motion.div>
 
       <MicrosCard micros={day.totals.micros} />
+      <DailyTrackers trackers={day.trackers} onTapWater={day.tapWater} onTapGummy={day.tapGummy} />
 
       <MealList byMeal={day.byMeal} onDelete={remove} onOpen={setEditing} />
 

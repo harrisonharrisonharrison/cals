@@ -1,4 +1,5 @@
 import type { Entry, Favorite, Goals } from '../lib/schema'
+import type { DayTrackers } from '../lib/trackers'
 
 export type Unsubscribe = () => void
 
@@ -8,6 +9,8 @@ export interface Backup {
   entries: Entry[]
   favorites: Favorite[]
   goals: Goals | null
+  /** Water/gummy taps by date. Optional so older backups still import. */
+  days?: Record<string, DayTrackers>
 }
 
 /**
@@ -29,6 +32,10 @@ export interface Repo {
 
   subscribeGoals(cb: (goals: Goals | null) => void): Unsubscribe
   saveGoals(goals: Goals): Promise<void>
+
+  /** Per-day water/gummy counters for dates within [from, to]. Missing days are absent. */
+  subscribeDays(from: string, to: string, cb: (days: Record<string, DayTrackers>) => void): Unsubscribe
+  setDayTrackers(date: string, patch: Partial<DayTrackers>): Promise<void>
 
   exportAll(): Promise<Backup>
   importAll(backup: Backup): Promise<void>

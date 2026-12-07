@@ -14,7 +14,7 @@ Look: a late-2000s glossy console dashboard. Gel buttons, chrome bevels, shine s
 ## Layering rules (keep redesigns cheap)
 ```
 lib/        pure logic: schema (zod, DAILY_VALUES), parse, nutrition math (percentDV), hurt.ts
-            (calorie % → face damage state), Gemini prompt. No React, no styling.
+            (calorie % → face damage state), trackers.ts (water/gummy taps, FIBER_GUMMY nutrients), Gemini prompt. No React, no styling.
 data/       storage: Repo interface + firestoreRepo / localRepo, DataProvider (auth + repo choice).
 hooks/      one hook per screen's data (useDay, useHistory, useQuickAdd, useLogItems, useGoals,
             useTodayCalories, useBackup, useClipboardPaste, useAuthForm). Return plain data + actions. No JSX.
@@ -36,9 +36,10 @@ pages/          Today, History, Settings, Login. Compose hooks + components.
 ## Data
 - Gemini JSON schema: `src/lib/schema.ts` (single source of truth). `GEMINI_GEM_INSTRUCTIONS` in `lib/geminiPrompt.ts` is generated from it. Bump `SCHEMA_VERSION` when changing required fields.
 - The parser (`lib/parse.ts`) tolerates code fences, surrounding prose, smart quotes, trailing commas, "45g" strings, a bare item or an array, and drops invalid optional fields instead of failing.
-- Firestore: `users/{uid}/entries/{id}`, `users/{uid}/favorites/{id}`, `users/{uid}/settings/goals`. Rules are in `firestore.rules`.
+- Firestore: `users/{uid}/entries/{id}`, `users/{uid}/favorites/{id}`, `users/{uid}/settings/goals`, `users/{uid}/days/{date}` (`{ water, gummies, date }`). Rules are in `firestore.rules`.
 - Each item has two independent Gemini ratings: `portion_confidence` (how much was eaten) and `nutrition_confidence` (nutrient values for that amount). The schema also accepts a nested `confidence: { portion, nutrition }` and keeps v1's single `confidence` for old entries. They're shown by `components/ConfidenceBadges.tsx`.
 - Stored entry nutrients already have the portion `multiplier` applied. `entryToItem()` reverses it.
+- Water/gummy trackers (`components/DailyTrackers.tsx`, under MicrosCard): each tap fills the next icon, and tapping a lit icon removes one. One gummy is 1/3 of the 3-gummy label serving (`lib/trackers.ts`). `useDay` and `useHistory` add the gummies into the day's totals, so they count toward calories and the face HUD. Water has no nutrients.
 - Firestore writes are deliberately not awaited, so they apply locally at once and sync when online.
 
 ## PWA updates

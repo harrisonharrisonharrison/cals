@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useRepo } from '../data/DataProvider'
 import { emptyTotals, shiftDateKey, sumItems, toDateKey, type Totals } from '../lib/nutrition'
 import type { Entry } from '../lib/schema'
+import { gummyItems, type DayTrackers } from '../lib/trackers'
 import { useGoals } from './useGoals'
 
 export interface DaySummary {
@@ -19,7 +20,10 @@ export function useHistory(days: number) {
   const today = toDateKey()
   const from = shiftDateKey(today, -(days - 1))
 
+  const [trackers, setTrackers] = useState<Record<string, DayTrackers>>({})
+
   useEffect(() => repo.subscribeEntries(from, today, setEntries), [repo, from, today])
+  useEffect(() => repo.subscribeDays(from, today, setTrackers), [repo, from, today])
 
   return useMemo(() => {
     const byDate = new Map<string, Entry[]>()
@@ -28,7 +32,7 @@ export function useHistory(days: number) {
     const daysList: DaySummary[] = []
     for (let i = 0; i < days; i++) {
       const date = shiftDateKey(from, i)
-      const list = byDate.get(date) ?? []
+      const list = [...(byDate.get(date) ?? []), ...gummyItems(trackers[date]?.gummies ?? 0)]
       daysList.push({ date, totals: list.length ? sumItems(list) : emptyTotals(), count: list.length })
     }
 
@@ -42,5 +46,5 @@ export function useHistory(days: number) {
     const onTarget = logged.filter((d) => Math.abs(d.totals.calories - goals.calories) <= goals.calories * 0.1).length
 
     return { days: daysList, average: avg, loggedDays: logged.length, onTargetDays: onTarget, goals }
-  }, [entries, days, from, goals])
+  }, [entries, trackers, days, from, goals])
 }

@@ -1,4 +1,5 @@
 import type { Entry, Favorite, Goals } from '../lib/schema'
+import { EMPTY_TRACKERS, type DayTrackers } from '../lib/trackers'
 import type { Backup, Repo } from './repo'
 
 /**
@@ -11,6 +12,7 @@ interface State {
   entries: Entry[]
   favorites: Favorite[]
   goals: Goals | null
+  days: Record<string, DayTrackers>
 }
 
 const listeners = new Set<() => void>()
@@ -18,11 +20,11 @@ const listeners = new Set<() => void>()
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return JSON.parse(raw) as State
+    if (raw) return { days: {}, ...(JSON.parse(raw) as Partial<State>) } as State
   } catch {
     /* fall through */
   }
-  return { entries: [], favorites: [], goals: null }
+  return { entries: [], favorites: [], goals: null, days: {} }
 }
 
 let state = load()
@@ -71,6 +73,12 @@ export const localRepo: Repo = {
     commit({ ...state, goals })
   },
 
+  subscribeDays: (from, to, cb) =>
+    watch(() => Object.fromEntries(Object.entries(state.days).filter(([d]) => d >= from && d <= to)), cb),
+  async setDayTrackers(date, patch) {
+    commit({ ...state, days: { ...state.days, [date]: { ...EMPTY_TRACKERS, ...state.days[date], ...patch } } })
+  },
+
   async exportAll(): Promise<Backup> {
     return { app: 'cals', exportedAt: new Date().toISOString(), ...state }
   },
@@ -79,6 +87,11 @@ export const localRepo: Repo = {
     backup.entries.forEach((e) => byId.set(e.id, e))
     const favById = new Map(state.favorites.map((f) => [f.id, f]))
     backup.favorites.forEach((f) => favById.set(f.id, f))
-    commit({ entries: [...byId.values()], favorites: [...favById.values()], goals: backup.goals ?? state.goals })
+    commit({
+      entries: [...byId.values()],
+      favorites: [...favById.values()],
+      goals: backup.goals ?? state.goals,
+      days: { ...state.days, ...backup.days },
+    })
   },
 }

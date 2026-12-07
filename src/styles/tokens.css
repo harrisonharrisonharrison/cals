@@ -39,6 +39,9 @@
   --sugar: #e05fb8;
   --sodium: #8c95a8;
   --over: #9b3cff;
+  /* Tap trackers: lit water bottles and fiber gummies */
+  --water: #1e9bff;
+  --gummy: #ff7a14;
   --danger: #d41f33;
 
   /* Shape */
@@ -85,6 +88,8 @@
     --sugar: #f27ccc;
     --sodium: #a3abbd;
     --over: #b56bff;
+    --water: #3fb4ff;
+    --gummy: #ff8c2e;
     --danger: #ff3b4e;
 
     --shadow-card: 0 1px 1px rgb(0 0 0 / 0.5), 0 10px 26px rgb(0 0 0 / 0.55);
